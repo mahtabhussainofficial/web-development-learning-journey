@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weather App</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="min-h-screen bg-slate-100 p-4 md:p-8">
+
+    <main class="max-w-5xl mx-auto">
+
+        <header class="mb-8">
+            <h1 class="text-3xl font-bold text-slate-800">
+                Weather App
+            </h1>
+            <p class="text-slate-500 mt-2">
+                Check weather conditions around the world.
+            </p>
+        </header>
+
+        <section class="bg-white p-5 rounded-2xl shadow-sm mb-6">
+
+            <form id="search-form" class="flex flex-col sm:flex-row gap-3">
+
+                <input
+                    type="text"
+                    id="city-input"
+                    placeholder="Enter city name (e.g. Lahore)"
+                    class="flex-1 border border-slate-300 rounded-xl p-3 outline-none focus:border-blue-500"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    id="search-button"
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-semibold"
+                >
+                    Search
+                </button>
+
+            </form>
+
+            <p id="error-message" class="text-red-500 text-sm mt-3"></p>
+
+            <div class="mt-5">
+                <h3 class="text-sm font-semibold text-slate-500 mb-2">
+                    Recent Searches
+                </h3>
+
+                <div id="recent-searches" class="flex flex-wrap gap-2"></div>
+            </div>
+
+        </section>
+
+        <div id="loading" class="hidden text-center py-10">
+            <p class="text-blue-600 font-semibold">
+                Fetching weather data...
+            </p>
+        </div>
+
+        <section id="weather-dashboard" class="hidden">
+
+            <div class="bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-2xl p-7 mb-6 shadow-lg">
+
+                <div class="flex flex-col sm:flex-row justify-between gap-6">
+
+                    <div>
+                        <p class="text-blue-100 text-sm">
+                            Current Weather
+                        </p>
+
+                        <h2 id="city-name" class="text-3xl font-bold mt-2">
+                            Lahore
+                        </h2>
+
+                        <p id="country-name" class="text-blue-100 mt-1">
+                            Pakistan
+                        </p>
+
+                        <p id="weather-description" class="mt-6 text-lg">
+                            Clear Sky
+                        </p>
+                    </div>
+
+                    <div class="text-center sm:text-right">
+
+                        <div id="weather-icon" class="text-7xl">
+                            ☀️
+                        </div>
+
+                        <h2 class="text-6xl font-bold mt-2">
+                            <span id="temperature">--</span>°
+                        </h2>
+
+                        <p class="text-blue-100 mt-2">
+                            Feels like <span id="feels-like">--</span>°
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+
+                <div class="weather-card">
+                    <p class="text-slate-500">Humidity</p>
+                    <h3 id="humidity" class="text-2xl font-bold mt-3">
+                        --%
+                    </h3>
+                </div>
+
+                <div class="weather-card">
+                    <p class="text-slate-500">Wind Speed</p>
+                    <h3 id="wind-speed" class="text-2xl font-bold mt-3">
+                        -- km/h
+                    </h3>
+                </div>
+
+                <div class="weather-card">
+                    <p class="text-slate-500">Precipitation</p>
+                    <h3 id="precipitation" class="text-2xl font-bold mt-3">
+                        -- mm
+                    </h3>
+                </div>
+
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm">
+
+                <h2 class="text-xl font-bold text-slate-800 mb-5">
+                    5-Day Forecast
+                </h2>
+
+                <div id="forecast-container"
+                     class="grid grid-cols-2 sm:grid-cols-5 gap-4">
+                </div>
+
+            </div>
+
+            <p class="text-xs text-slate-400 mt-5 text-center">
+                Weather data provided by Open-Meteo.
+            </p>
+
+        </section>
+
+        <div id="welcome-message" class="text-center py-16">
+            <div class="text-6xl mb-4">🌤️</div>
+            <h2 class="text-xl font-bold text-slate-700">
+                Search for a city
+            </h2>
+            <p class="text-slate-500 mt-2">
+                Enter a city name to see its weather.
+            </p>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
